@@ -1,0 +1,1 @@
+Simple, remote-friendly TV home screen that opens your chosen app at startup

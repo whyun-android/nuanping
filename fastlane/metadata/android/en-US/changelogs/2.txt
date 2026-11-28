@@ -1,0 +1,5 @@
+First public release.
+* Home screen with a big "Watch TV" card, favorites, all apps, clock, date, network status and weather
+* Opens a chosen app at startup, once per boot, with a cancellable countdown
+* Hide apps, large text mode, 5 wallpapers
+* English and Simplified Chinese

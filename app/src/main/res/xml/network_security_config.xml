@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 老盒子上 HTTPS 常因 TLS 版本或根证书失败，天气接口允许退回 HTTP（只传城市坐标）。 -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">api.open-meteo.com</domain>
+        <domain includeSubdomains="false">geocoding-api.open-meteo.com</domain>
+    </domain-config>
+</network-security-config>

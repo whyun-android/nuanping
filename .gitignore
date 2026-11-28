@@ -1,0 +1,8 @@
+build/
+.gradle/
+.idea/
+local.properties
+keystore/
+*.iml
+# 内部文档（含个人设备和本机路径），不公开
+docs/internal/

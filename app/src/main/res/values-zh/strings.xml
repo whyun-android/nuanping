@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">暖屏</string>
+
+    <!-- 首页 -->
+    <string name="watch_tv">看电视</string>
+    <string name="hero_choose">按确定键选择要打开的应用</string>
+    <string name="hero_missing">开机应用未安装，长按更换</string>
+    <string name="favorites">常用</string>
+    <string name="favorites_hint">长按确定键：移动、删除</string>
+    <string name="add_favorite">添加常用</string>
+    <string name="all_apps">全部应用</string>
+    <string name="settings">设置</string>
+    <string name="system_settings">系统设置</string>
+    <string name="countdown">秒后打开「%1$s」</string>
+    <string name="countdown_hint">按任意键留在桌面</string>
+    <string name="cancelled">已取消，留在桌面</string>
+    <string name="target_missing">找不到开机应用 %1$s，请在设置里重新选择</string>
+    <string name="launch_failed">无法打开这个应用</string>
+    <string name="net_none">网络未连接</string>
+    <string name="net_wifi">Wi-Fi 已连接</string>
+    <string name="net_ethernet">有线网络已连接</string>
+    <string name="net_other">网络已连接</string>
+    <string name="date_pattern">M月d日  EEEE</string>
+    <string name="weather_no_city">天气：在设置里选择城市</string>
+    <string name="weather_loading">%1$s  天气加载中…</string>
+    <string name="weather_failed">%1$s  天气暂时获取不到</string>
+    <string name="weather_fmt">%1$s %2$d°   %3$d~%4$d°</string>
+    <string name="safe_mode">桌面出了点问题，先用简易模式</string>
+
+    <!-- 天气（WMO 代码） -->
+    <string name="wmo_clear">晴</string>
+    <string name="wmo_mainly_clear">晴间多云</string>
+    <string name="wmo_partly_cloudy">多云</string>
+    <string name="wmo_overcast">阴</string>
+    <string name="wmo_fog">雾</string>
+    <string name="wmo_drizzle">毛毛雨</string>
+    <string name="wmo_freezing_drizzle">冻毛毛雨</string>
+    <string name="wmo_light_rain">小雨</string>
+    <string name="wmo_rain">中雨</string>
+    <string name="wmo_heavy_rain">大雨</string>
+    <string name="wmo_freezing_rain">冻雨</string>
+    <string name="wmo_light_snow">小雪</string>
+    <string name="wmo_snow">中雪</string>
+    <string name="wmo_heavy_snow">大雪</string>
+    <string name="wmo_snow_grains">雪粒</string>
+    <string name="wmo_showers">阵雨</string>
+    <string name="wmo_heavy_showers">强阵雨</string>
+    <string name="wmo_snow_showers">阵雪</string>
+    <string name="wmo_thunderstorm">雷阵雨</string>
+    <string name="wmo_thunderstorm_hail">雷阵雨伴冰雹</string>
+    <string name="wmo_unknown">—</string>
+
+    <!-- 应用列表 -->
+    <string name="title_apps">全部应用　·　长按确定键：加到常用、设为开机应用、隐藏</string>
+    <string name="title_pick_favorite">选择要加到常用的应用</string>
+    <string name="title_pick_target">选择开机自动打开的应用</string>
+    <string name="title_hidden">已隐藏的应用　·　按确定键取消隐藏</string>
+    <string name="empty_apps">没有可显示的应用</string>
+    <string name="empty_hidden">没有隐藏的应用</string>
+    <string name="add_to_favorite">加到常用</string>
+    <string name="remove_favorite">从常用移除</string>
+    <string name="move_left">向左移</string>
+    <string name="move_right">向右移</string>
+    <string name="set_target">设为开机应用</string>
+    <string name="hide">隐藏</string>
+    <string name="unhide">取消隐藏</string>
+    <string name="unhide_msg">让这个应用重新出现在“全部应用”里？</string>
+    <string name="app_info">应用信息</string>
+    <string name="favorite_added">已加到常用：%1$s</string>
+    <string name="favorite_full">常用最多 %1$d 个</string>
+    <string name="target_set">开机应用：%1$s</string>
+    <string name="hidden_done">已隐藏：%1$s（可在设置里恢复）</string>
+
+    <!-- 设置 -->
+    <string name="s_target">开机应用</string>
+    <string name="s_auto">开机自动进入</string>
+    <string name="s_delay">倒计时</string>
+    <string name="s_always">每次回桌面都进入</string>
+    <string name="s_wallpaper">壁纸</string>
+    <string name="s_big_text">大字模式</string>
+    <string name="s_language">语言 / Language</string>
+    <string name="s_weather">显示天气</string>
+    <string name="s_city">天气城市</string>
+    <string name="s_hidden">已隐藏的应用</string>
+    <string name="s_default_home">更改默认桌面</string>
+    <string name="s_other_home">打开其他桌面</string>
+    <string name="s_system">系统设置</string>
+    <string name="s_about">关于</string>
+    <string name="on">开</string>
+    <string name="off">关</string>
+    <string name="seconds">%1$d 秒</string>
+    <string name="count">%1$d 个</string>
+    <string name="not_set">未设置</string>
+    <string name="not_installed">未安装（%1$s）</string>
+    <string name="city_hint">城市名，如 北京、杭州、Shanghai</string>
+    <string name="city_item">%1$s（%2$s）</string>
+    <string name="list_sep">，</string>
+    <string name="search">搜索</string>
+    <string name="searching">正在搜索…</string>
+    <string name="search_failed">搜索失败，请检查网络</string>
+    <string name="search_none">没找到“%1$s”，换个写法试试</string>
+    <string name="pick_city">选择城市</string>
+    <string name="city_set">天气城市：%1$s</string>
+    <string name="no_settings">本机没有对应的设置页面</string>
+    <string name="no_other_home">没有找到其他桌面</string>
+
+    <string-array name="wallpapers">
+        <item>暖夜</item>
+        <item>深海</item>
+        <item>暮紫</item>
+        <item>松绿</item>
+        <item>纯黑</item>
+    </string-array>
+
+    <string-array name="languages">
+        <item>跟随系统</item>
+        <item>简体中文</item>
+        <item>English</item>
+    </string-array>
+</resources>

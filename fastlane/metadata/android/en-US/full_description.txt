@@ -1,0 +1,24 @@
+<p>NuanPing ("warm screen" in Chinese) is a simple home screen (launcher) for Android TVs and set-top boxes. It is made for family TVs: big text, few choices, and everything works with a TV remote.</p>
+
+<p><b>Features</b></p>
+<ul>
+<li><b>Startup app</b>: after boot, NuanPing shows a short countdown and then opens the app you chose (for example, your live TV app). Press any key to stay on the home screen. It opens the app only once per boot, so a crashing app is not relaunched in a loop.</li>
+<li><b>Watch TV card</b>: one big card on the home screen opens the startup app.</li>
+<li><b>Favorites</b>: up to 12 apps on the home screen. Shows TV banners when an app has one.</li>
+<li><b>All apps</b>: a grid of all apps. Long-press OK (or press Menu) to add to favorites, set as the startup app, hide, or open app info.</li>
+<li>Clock, date, network status and optional weather.</li>
+<li>Large text mode, 5 built-in wallpapers, English and Simplified Chinese.</li>
+<li>Works on Android 4.4 and newer. Small (under 100 KB) and light on memory, for older boxes.</li>
+</ul>
+
+<p><b>Privacy</b></p>
+<ul>
+<li>No ads, no tracking, no accounts, no analytics.</li>
+<li>Weather is optional and can be turned off in Settings. It uses <a href="https://open-meteo.com/">Open-Meteo</a>: when you search for a city, the city name is sent; to get the weather, only the city's coordinates are sent.</li>
+<li>Some old devices cannot connect over HTTPS. In that case the weather requests fall back to plain HTTP. These requests contain only the data above.</li>
+</ul>
+
+<p><b>Setup</b></p>
+<p>After installing, press the Home button on the remote and choose NuanPing as the default home app. On devices with adb you can also run:<br/>
+<tt>adb shell cmd package set-home-activity com.whyun.nuanping/.HomeActivity</tt></p>
+<p>Some operator-customized boxes do not allow changing the home app.</p>

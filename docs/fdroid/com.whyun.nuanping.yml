@@ -1,0 +1,25 @@
+# fdroiddata 元数据草稿：提交时放到 fdroiddata 仓库的 metadata/com.whyun.nuanping.yml
+Categories:
+  - Launcher
+License: GPL-3.0-or-later
+AuthorName: whyun
+SourceCode: https://github.com/whyun-android/nuanping
+IssueTracker: https://github.com/whyun-android/nuanping/issues
+
+AutoName: NuanPing
+
+RepoType: git
+Repo: https://github.com/whyun-android/nuanping.git
+
+Builds:
+  - versionName: 0.2.0
+    versionCode: 2
+    commit: v0.2.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.2.0
+CurrentVersionCode: 2

@@ -18,7 +18,6 @@
     <a class="brand" href="./"><img src="img/icon.png" alt="" width="36" height="36">NuanPing</a>
     <nav>
       <a href="#features">Features</a>
-      <a href="#screenshots">Screenshots</a>
       <a href="#install">Install</a>
       <a href="https://github.com/whyun-android/nuanping">GitHub</a>
       <a href="zh/" hreflang="zh-CN" lang="zh-CN">中文</a>
@@ -42,56 +41,63 @@
     <section id="features">
       <div class="wrap">
         <h2>Features</h2>
-        <div class="features">
-          <div class="feature">
-            <h3>Opens your app at startup</h3>
-            <p>After boot, a short countdown and then the app you chose opens, such as your live TV app. Press any key to stay on the home screen. It runs once per boot, so a crashing app is never relaunched in a loop.</p>
+        <p class="sub">Swipe, or use the arrow keys.</p>
+        <div class="carousel" aria-roledescription="carousel" aria-label="Features">
+          <div class="track" tabindex="0">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="1 / 4">
+              <img class="shot" src="img/en/1_home.png" alt="Home screen with a big Watch TV card, favorites, clock and weather" width="1920" height="1080">
+              <div>
+                <span class="tag">Home</span>
+                <h3>One big card for watching TV</h3>
+                <p class="desc">Turn on the TV and press OK to watch. Up to 12 favorite apps, with the time, weather and network status in the corner.</p>
+                <p class="num">1 / 4</p>
+              </div>
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 4">
+              <img class="shot" src="img/en/2_countdown.png" alt="Countdown before opening the startup app" width="1920" height="1080" loading="lazy">
+              <div>
+                <span class="tag">Startup</span>
+                <h3>Opens your favorite app at startup</h3>
+                <p class="desc">A short countdown, then your app opens. Press any key to stay on the home screen. It runs once per boot, so a crashing app is never relaunched in a loop.</p>
+                <p class="num">2 / 4</p>
+              </div>
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 4">
+              <img class="shot" src="img/en/3_apps.png" alt="All apps in a grid" width="1920" height="1080" loading="lazy">
+              <div>
+                <span class="tag">All apps</span>
+                <h3>Every app at a glance</h3>
+                <p class="desc">A 6-column grid. Long-press OK to add an app to favorites, set it as the startup app, or hide apps you don't use.</p>
+                <p class="num">3 / 4</p>
+              </div>
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 4">
+              <img class="shot" src="img/en/4_settings.png" alt="Settings grouped into Startup and Appearance" width="1920" height="1080" loading="lazy">
+              <div>
+                <span class="tag">Settings</span>
+                <h3>Big text, few options</h3>
+                <p class="desc">Settings are grouped into startup, appearance and weather. Turn on large text, change the wallpaper, or rename the home screen.</p>
+                <p class="num">4 / 4</p>
+              </div>
+            </div>
           </div>
-          <div class="feature">
-            <h3>One big “Watch TV” card</h3>
-            <p>The biggest card on the screen opens the startup app. Nobody has to hunt through icons.</p>
-          </div>
-          <div class="feature">
-            <h3>Favorites</h3>
-            <p>Up to 12 apps on the home screen, with TV banners when an app has one. Long-press OK to move or remove them.</p>
-          </div>
-          <div class="feature">
-            <h3>Made for the remote</h3>
-            <p>Everything works with the arrow keys and OK. Long-press OK, or press Menu, for more options.</p>
-          </div>
-          <div class="feature">
-            <h3>Easy to read</h3>
-            <p>Large text mode, a clock, date, network status and optional weather. Five warm built-in wallpapers.</p>
-          </div>
-          <div class="feature">
-            <h3>Light and private</h3>
-            <p>Under 100 KB, no third-party libraries, no ads, no tracking, no accounts. Runs fine on old boxes.</p>
+          <div class="carousel-nav" hidden>
+            <button class="arrow prev" type="button" aria-label="Previous">‹</button>
+            <div class="dots">
+              <button class="dot" type="button" aria-label="Slide 1"></button>
+              <button class="dot" type="button" aria-label="Slide 2"></button>
+              <button class="dot" type="button" aria-label="Slide 3"></button>
+              <button class="dot" type="button" aria-label="Slide 4"></button>
+            </div>
+            <button class="arrow next" type="button" aria-label="Next">›</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="screenshots">
-      <div class="wrap">
-        <h2>Screenshots</h2>
-        <div class="gallery">
-          <figure>
-            <img src="img/en/1_home.png" alt="Home screen" width="1920" height="1080" loading="lazy">
-            <figcaption>Home screen</figcaption>
-          </figure>
-          <figure>
-            <img src="img/en/2_countdown.png" alt="Countdown before opening the startup app" width="1920" height="1080" loading="lazy">
-            <figcaption>Countdown at startup</figcaption>
-          </figure>
-          <figure>
-            <img src="img/en/3_apps.png" alt="All apps grid" width="1920" height="1080" loading="lazy">
-            <figcaption>All apps</figcaption>
-          </figure>
-          <figure>
-            <img src="img/en/4_settings.png" alt="Settings" width="1920" height="1080" loading="lazy">
-            <figcaption>Settings</figcaption>
-          </figure>
-        </div>
+        <ul class="points">
+          <li>Works with the TV remote</li>
+          <li>Under 100 KB</li>
+          <li>No ads, no tracking, no account</li>
+          <li>Android 4.4 or newer</li>
+        </ul>
       </div>
     </section>
 
@@ -127,5 +133,6 @@
     · <a href="https://github.com/whyun-android/nuanping/issues">Report a problem</a>
     · <a href="zh/" hreflang="zh-CN" lang="zh-CN">中文</a>
   </footer>
+  <script src="carousel.js" defer></script>
 </body>
 </html>

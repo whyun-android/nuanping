@@ -18,7 +18,6 @@
     <a class="brand" href="./"><img src="../img/icon.png" alt="" width="36" height="36">暖屏</a>
     <nav>
       <a href="#features">功能</a>
-      <a href="#screenshots">截图</a>
       <a href="#install">安装</a>
       <a href="https://github.com/whyun-android/nuanping">GitHub</a>
       <a href="../" hreflang="en" lang="en">English</a>
@@ -42,56 +41,63 @@
     <section id="features">
       <div class="wrap">
         <h2>功能</h2>
-        <div class="features">
-          <div class="feature">
-            <h3>开机自动打开应用</h3>
-            <p>开机后显示几秒倒计时，然后打开你选择的应用，比如常看的直播应用。倒计时期间按任意键可以留在桌面。每次开机只打开一次，应用崩溃时不会被反复拉起。</p>
+        <p class="sub">左右滑动，或用方向键切换。</p>
+        <div class="carousel" aria-roledescription="carousel" aria-label="功能">
+          <div class="track" tabindex="0">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="1 / 4">
+              <img class="shot" src="../img/zh/1_home.png" alt="暖屏首页：大的看电视卡片、常用应用、时间和天气" width="1920" height="1080">
+              <div>
+                <span class="tag">首页</span>
+                <h3>一张大卡片，就是“看电视”</h3>
+                <p class="desc">打开电视，按一下确定键就能看。常用应用最多 12 个，右上角显示时间、天气和网络状态。</p>
+                <p class="num">1 / 4</p>
+              </div>
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 4">
+              <img class="shot" src="../img/zh/2_countdown.png" alt="开机倒计时" width="1920" height="1080" loading="lazy">
+              <div>
+                <span class="tag">开机</span>
+                <h3>开机自动打开常看的应用</h3>
+                <p class="desc">开机后倒计时几秒自动打开，按任意键可以留在桌面。每次开机只打开一次，应用崩溃也不会被反复拉起。</p>
+                <p class="num">2 / 4</p>
+              </div>
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 4">
+              <img class="shot" src="../img/zh/3_apps.png" alt="全部应用宫格" width="1920" height="1080" loading="lazy">
+              <div>
+                <span class="tag">全部应用</span>
+                <h3>所有应用，一目了然</h3>
+                <p class="desc">6 列宫格。长按确定键可以加到常用、设为开机应用，或者隐藏用不到的应用。</p>
+                <p class="num">3 / 4</p>
+              </div>
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 4">
+              <img class="shot" src="../img/zh/4_settings.png" alt="设置页，按开机、外观分组" width="1920" height="1080" loading="lazy">
+              <div>
+                <span class="tag">设置</span>
+                <h3>字大、选项少</h3>
+                <p class="desc">设置按开机、外观、天气分组。可以开大字模式、换壁纸、改桌面名称。</p>
+                <p class="num">4 / 4</p>
+              </div>
+            </div>
           </div>
-          <div class="feature">
-            <h3>一张大大的“看电视”卡片</h3>
-            <p>首页最大的卡片，按确定键就打开开机应用，不用在一堆图标里找。</p>
-          </div>
-          <div class="feature">
-            <h3>常用应用</h3>
-            <p>首页最多放 12 个应用，有电视横幅图时显示横幅图。长按确定键可以移动或移除。</p>
-          </div>
-          <div class="feature">
-            <h3>为遥控器设计</h3>
-            <p>方向键加确定键就能完成所有操作；长按确定键或按菜单键可以看到更多选项。</p>
-          </div>
-          <div class="feature">
-            <h3>看得清楚</h3>
-            <p>大字模式，显示时间、日期、网络状态，可选显示天气。内置 5 种暖色壁纸。</p>
-          </div>
-          <div class="feature">
-            <h3>轻巧、不收集信息</h3>
-            <p>安装包不到 100 KB，不用第三方库，没有广告和跟踪，不需要账号。老盒子也能流畅运行。</p>
+          <div class="carousel-nav" hidden>
+            <button class="arrow prev" type="button" aria-label="上一张">‹</button>
+            <div class="dots">
+              <button class="dot" type="button" aria-label="第 1 张"></button>
+              <button class="dot" type="button" aria-label="第 2 张"></button>
+              <button class="dot" type="button" aria-label="第 3 张"></button>
+              <button class="dot" type="button" aria-label="第 4 张"></button>
+            </div>
+            <button class="arrow next" type="button" aria-label="下一张">›</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="screenshots">
-      <div class="wrap">
-        <h2>截图</h2>
-        <div class="gallery">
-          <figure>
-            <img src="../img/zh/1_home.png" alt="首页" width="1920" height="1080" loading="lazy">
-            <figcaption>首页</figcaption>
-          </figure>
-          <figure>
-            <img src="../img/zh/2_countdown.png" alt="开机倒计时" width="1920" height="1080" loading="lazy">
-            <figcaption>开机倒计时</figcaption>
-          </figure>
-          <figure>
-            <img src="../img/zh/3_apps.png" alt="全部应用" width="1920" height="1080" loading="lazy">
-            <figcaption>全部应用</figcaption>
-          </figure>
-          <figure>
-            <img src="../img/zh/4_settings.png" alt="设置" width="1920" height="1080" loading="lazy">
-            <figcaption>设置</figcaption>
-          </figure>
-        </div>
+        <ul class="points">
+          <li>遥控器就能操作</li>
+          <li>安装包不到 100 KB</li>
+          <li>无广告、无跟踪、无需账号</li>
+          <li>支持 Android 4.4 及以上</li>
+        </ul>
       </div>
     </section>
 
@@ -127,5 +133,6 @@
     · <a href="https://github.com/whyun-android/nuanping/issues">反馈问题</a>
     · <a href="../" hreflang="en" lang="en">English</a>
   </footer>
+  <script src="../carousel.js" defer></script>
 </body>
 </html>

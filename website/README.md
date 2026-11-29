@@ -1,16 +1,17 @@
-# 官网（website/）
+# Website (website/)
 
-暖屏的项目主页：纯静态 HTML/CSS，不需要构建，也没有 JavaScript。
+The NuanPing project website. Plain static HTML/CSS with no build step. Only the features slideshow uses a small script (`carousel.js`); without JavaScript the slides can still be swiped left and right.
 
-- `index.html`：英文（默认）
-- `zh/index.html`：简体中文
-- `style.css`：两个页面共用的样式
-- `img/`：图标、宣传图和截图（`en/`、`zh/` 分别对应两种语言），和 `fastlane/metadata/android/*/images/` 里的商店图一致；商店图更新后，把新图也复制到这里
+- `index.html`: English (default)
+- `zh/index.html`: Simplified Chinese
+- `style.css`: styles shared by both pages
+- `carousel.js`: arrows, dots and keyboard navigation for the features slideshow
+- `img/`: icon, feature graphic and screenshots (`en/` and `zh/` for each language). They are the same as the store images in `fastlane/metadata/android/*/images/`; when the store images change, copy the new ones here too.
 
-## 本地预览
+## Preview
 
-直接用浏览器打开 `index.html` 即可。
+Open `index.html` in a browser.
 
-## 发布
+## Deploy
 
-用 Cloudflare Pages 发布：连接本仓库，构建命令留空（不需要构建），输出目录填 `website`。
+Deployed with Cloudflare Pages: connect this repository, leave the build command empty (nothing to build), and set the output directory to `website`.

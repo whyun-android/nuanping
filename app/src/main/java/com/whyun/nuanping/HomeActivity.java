@@ -98,7 +98,8 @@ public class HomeActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        pendingHome = isHomeIntent(getIntent());
+        // 界面重建（换语言、大字）时不算一次“按了 Home”，否则会重新触发开机倒计时
+        pendingHome = savedInstanceState == null && isHomeIntent(getIntent());
         try {
             setContentView(R.layout.activity_home);
             bindViews();
@@ -159,15 +160,7 @@ public class HomeActivity extends BaseActivity {
         super.onResume();
         if (recreating || safeMode) return;
         registerReceivers();
-
-        String name = prefs.homeName();
-        ((TextView) findViewById(R.id.home_name)).setText(name != null ? name : getString(R.string.app_name));
-        refreshHero();
-        buildFavorites(-1);
-        updateClock();
-        updateNet();
-        showWeather();
-        refreshWeatherIfNeeded();
+        showContent();
 
         boolean home = pendingHome;
         pendingHome = false;
@@ -181,6 +174,24 @@ public class HomeActivity extends BaseActivity {
             toast(getString(R.string.target_missing, target));
         }
         if (getCurrentFocus() == null) hero.requestFocus();
+    }
+
+    private void showContent() {
+        String name = prefs.homeName();
+        ((TextView) findViewById(R.id.home_name)).setText(name != null ? name : getString(R.string.app_name));
+        refreshHero();
+        buildFavorites(-1);
+        updateClock();
+        updateNet();
+        showWeather();
+        refreshWeatherIfNeeded();
+    }
+
+    @Override
+    protected void reloadContent() {
+        if (safeMode) return;
+        favSignature = null;
+        showContent();
     }
 
     @Override

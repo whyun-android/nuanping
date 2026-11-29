@@ -155,6 +155,24 @@ public class SettingsActivity extends BaseActivity {
         items.add(new Item(getString(R.string.s_city), city != null ? city : getString(R.string.not_set),
                 this::askCity));
 
+        header(R.string.g_lan);
+        items.add(new Item(getString(R.string.s_lan), onOff(prefs.lanOn()), () -> {
+            prefs.setLanOn(!prefs.lanOn());
+            LanServer.get(this).sync();
+            refresh();
+        }));
+        if (prefs.lanOn()) {
+            LanServer lan = LanServer.get(this);
+            String addr = lan.address();
+            items.add(new Item(getString(R.string.s_lan_address),
+                    lan.port() < 0 ? getString(R.string.lan_not_running)
+                            : addr != null ? addr : getString(R.string.lan_no_network),
+                    this::refresh));
+            if (lan.port() >= 0) items.add(new Item(getString(R.string.s_lan_pair), "", this::showPairCode));
+            items.add(new Item(getString(R.string.s_lan_devices),
+                    getString(R.string.count, lan.clients().size()), this::showLanDevices));
+        }
+
         header(R.string.g_more);
         items.add(new Item(getString(R.string.s_hidden), getString(R.string.count, prefs.hidden().size()),
                 () -> startActivity(new Intent(this, AppsActivity.class)
@@ -191,10 +209,12 @@ public class SettingsActivity extends BaseActivity {
                 .setView(input)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     prefs.setHomeName(input.getText().toString());
+                    LanServer.get(this).refreshNsd();
                     refresh();
                 })
                 .setNeutralButton(R.string.home_name_reset, (d, w) -> {
                     prefs.setHomeName(null);
+                    LanServer.get(this).refreshNsd();
                     refresh();
                 })
                 .setNegativeButton(android.R.string.cancel, null)
@@ -278,6 +298,80 @@ public class SettingsActivity extends BaseActivity {
                     })
                     .show();
         });
+    }
+
+    /** 显示配对码；配对成功、过期或关闭对话框时，配对码作废。 */
+    private void showPairCode() {
+        final LanServer lan = LanServer.get(this);
+        final AlertDialog[] holder = new AlertDialog[1];
+        String code = lan.openPairing(client -> {
+            if (holder[0] != null && holder[0].isShowing()) holder[0].dismiss();
+            toast(getString(R.string.lan_paired, client));
+            if (!isFinishing()) refresh();
+        });
+        float dp = getResources().getDisplayMetrics().density;
+        android.widget.LinearLayout box = new android.widget.LinearLayout(this);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        int pad = (int) (24 * dp);
+        box.setPadding(pad, pad / 2, pad, 0);
+        TextView big = new TextView(this);
+        big.setText(code.substring(0, 3) + " " + code.substring(3));
+        big.setTextSize(48);
+        big.setTypeface(android.graphics.Typeface.MONOSPACE, android.graphics.Typeface.BOLD);
+        big.setTextColor(0xFFFFB74D);
+        big.setGravity(android.view.Gravity.CENTER);
+        TextView hint = new TextView(this);
+        String addr = lan.address();
+        hint.setText(getString(R.string.lan_pair_hint, addr != null ? addr : getString(R.string.lan_no_network)));
+        hint.setTextSize(18);
+        hint.setPadding(0, pad / 2, 0, 0);
+        box.addView(big);
+        box.addView(hint);
+        final AlertDialog dlg = Ui.dialog(this)
+                .setTitle(R.string.s_lan_pair)
+                .setView(box)
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        holder[0] = dlg;
+        dlg.setOnDismissListener(d -> lan.closePairing());
+        dlg.show();
+        list.postDelayed(() -> { if (dlg.isShowing()) dlg.dismiss(); }, LanServer.CODE_TTL);
+    }
+
+    private void showLanDevices() {
+        final LanServer lan = LanServer.get(this);
+        final List<LanServer.Client> clients = lan.clients();
+        if (clients.isEmpty()) {
+            toast(getString(R.string.lan_no_devices));
+            return;
+        }
+        java.text.DateFormat fmt = java.text.DateFormat.getDateTimeInstance(
+                java.text.DateFormat.SHORT, java.text.DateFormat.SHORT, Ui.locale(this));
+        CharSequence[] names = new CharSequence[clients.size()];
+        for (int k = 0; k < clients.size(); k++) {
+            LanServer.Client c = clients.get(k);
+            names[k] = getString(R.string.lan_last_used, c.name, fmt.format(new java.util.Date(c.lastUsed)));
+        }
+        Ui.dialog(this)
+                .setTitle(R.string.s_lan_devices)
+                .setItems(names, (d, which) -> {
+                    final LanServer.Client c = clients.get(which);
+                    Ui.dialog(this)
+                            .setTitle(R.string.s_lan_devices)
+                            .setMessage(getString(R.string.lan_remove_msg, c.name))
+                            .setPositiveButton(R.string.lan_remove, (d2, w) -> {
+                                lan.revoke(c.hash);
+                                refresh();
+                            })
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
+                })
+                .show();
+    }
+
+    @Override
+    protected void reloadContent() {
+        refresh();
     }
 
     private void openOtherHome() {

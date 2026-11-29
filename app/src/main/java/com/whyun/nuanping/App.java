@@ -21,5 +21,7 @@ public class App extends Application {
             }
             if (prev != null) prev.uncaughtException(t, e);
         });
+        // 打开了“局域网控制”时，随应用进程启动服务
+        LanServer.get(this).sync();
     }
 }

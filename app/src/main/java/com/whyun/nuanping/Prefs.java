@@ -33,6 +33,8 @@ final class Prefs {
     private static final String K_LON = "lon";
     private static final String K_W_TEXT = "w_text";
     private static final String K_W_TIME = "w_time";
+    private static final String K_LAN = "lan";
+    private static final String K_LAN_CLIENTS = "lan_clients";
 
     /** BOOT_COUNT 不可用（API < 24）时退回到进程内标记。 */
     private static boolean sLaunchedInProcess;
@@ -98,7 +100,7 @@ final class Prefs {
         return out;
     }
 
-    private void setFavorites(List<String> list) {
+    void setFavorites(List<String> list) {
         sp.edit().putString(K_FAV, TextUtils.join(",", list)).apply();
     }
 
@@ -148,6 +150,13 @@ final class Prefs {
         if (s.remove(pkg)) sp.edit().putStringSet(K_HIDDEN, s).apply();
     }
 
+    /** 整体替换隐藏列表；被隐藏的应用同时移出常用。 */
+    void setHidden(Set<String> pkgs) {
+        sp.edit().putStringSet(K_HIDDEN, new HashSet<>(pkgs)).apply();
+        List<String> fav = favorites();
+        if (fav.removeAll(pkgs)) setFavorites(fav);
+    }
+
     // ---------- 外观 ----------
 
     int wallpaper() { return sp.getInt(K_WALLPAPER, 0); }
@@ -187,6 +196,10 @@ final class Prefs {
                 .apply();
     }
 
+    void clearCity() {
+        sp.edit().remove(K_CITY).remove(K_LAT).remove(K_LON).remove(K_W_TEXT).remove(K_W_TIME).apply();
+    }
+
     /** 天气缓存，格式为“天气代码,当前温度,最低,最高”。 */
     String weatherText() { return sp.getString(K_W_TEXT, null); }
     long weatherTime() { return sp.getLong(K_W_TIME, 0); }
@@ -194,4 +207,19 @@ final class Prefs {
     void setWeather(String text, long time) {
         sp.edit().putString(K_W_TEXT, text).putLong(K_W_TIME, time).apply();
     }
+
+    // ---------- 局域网控制 ----------
+
+    boolean lanOn() { return sp.getBoolean(K_LAN, false); }
+
+    /** 关闭时同时清空所有已配对的客户端。 */
+    void setLanOn(boolean v) {
+        SharedPreferences.Editor e = sp.edit().putBoolean(K_LAN, v);
+        if (!v) e.remove(K_LAN_CLIENTS);
+        e.apply();
+    }
+
+    /** 已配对的客户端：[{"hash": 令牌的 SHA-256, "client": 名称, "created": 毫秒, "lastUsed": 毫秒}]。 */
+    String lanClients() { return sp.getString(K_LAN_CLIENTS, "[]"); }
+    void setLanClients(String json) { sp.edit().putString(K_LAN_CLIENTS, json).apply(); }
 }

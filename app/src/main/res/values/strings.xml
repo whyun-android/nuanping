@@ -114,6 +114,21 @@
     <string name="no_settings">This device has no such settings page</string>
     <string name="no_other_home">No other home app found</string>
 
+    <!-- Local network control -->
+    <string name="g_lan">Local network control</string>
+    <string name="s_lan">Allow control over local network</string>
+    <string name="s_lan_address">Address</string>
+    <string name="lan_no_network">No network</string>
+    <string name="lan_not_running">Couldn\'t start (ports 7676–7680 busy)</string>
+    <string name="s_lan_pair">Pair new device</string>
+    <string name="lan_pair_hint">Enter this code on the device you want to pair.\nAddress: %1$s\nThe code expires in 5 minutes.</string>
+    <string name="lan_paired">Paired: %1$s</string>
+    <string name="s_lan_devices">Paired devices</string>
+    <string name="lan_no_devices">No paired devices</string>
+    <string name="lan_last_used">%1$s · last used %2$s</string>
+    <string name="lan_remove_msg">Remove “%1$s”? It will have to pair again to control this TV.</string>
+    <string name="lan_remove">Remove</string>
+
     <string-array name="wallpapers">
         <item>Warm night</item>
         <item>Deep sea</item>

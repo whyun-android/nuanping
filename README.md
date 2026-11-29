@@ -18,11 +18,14 @@ NuanPing ("warm screen" in Chinese) is a simple home screen (launcher) for Andro
 - **Favorites**: up to 12 apps. Long-press OK on a card to move it left or right, remove it, or set it as the startup app. Apps with a TV banner show their banner.
 - **All apps**: a 6-column grid. Long-press OK (or press Menu) to add to favorites, set as the startup app, hide, or open app info.
 - **Clock, date, network status, weather**: weather comes from [Open-Meteo](https://open-meteo.com/) and is shown after you pick a city in Settings.
-- **Settings**: startup app, open at boot, countdown (0/3/5/10 s), open every time Home is pressed, wallpaper, large text, language, weather, hidden apps, change default home app, open another home app, system settings.
+- **Settings**: startup app, open at boot, countdown (0/3/5/10 s), open every time Home is pressed, wallpaper, large text, language, weather, local network control, hidden apps, change default home app, open another home app, system settings.
+- **Local network control** (off by default): when turned on, agents, scripts or phones on the same local network can change settings and open apps through an HTTP API. Each device must first pair with a code shown on the TV screen. See [docs/agent-api.md](docs/agent-api.md) (in Chinese).
 
 ## Privacy
 
 Network access is used only for the optional weather. When you search for a city, the city name is sent to Open-Meteo. To get the weather, only the city's coordinates are sent. On old devices where HTTPS fails, these requests fall back to plain HTTP (allowed only for the two Open-Meteo hosts in `res/xml/network_security_config.xml`).
+
+When local network control is turned on, NuanPing listens on port 7676 on the local network. It accepts requests only from private addresses and paired devices, and still sends nothing out on its own.
 
 ## Build
 

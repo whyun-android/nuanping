@@ -65,6 +65,11 @@ public class AppsActivity extends BaseActivity {
         reload();
     }
 
+    @Override
+    protected void reloadContent() {
+        reload();
+    }
+
     private void reload() {
         int keep = grid.getSelectedItemPosition();
         apps.clear();

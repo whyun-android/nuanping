@@ -34,17 +34,47 @@ abstract class BaseActivity extends Activity {
         prefs = new Prefs(this);
     }
 
+    /** 当前在前台的界面，局域网接口改了设置时通知它刷新。只在主线程读写。 */
+    private static BaseActivity resumed;
+
     @Override
     protected void onResume() {
         super.onResume();
+        resumed = this;
         // 在设置里切换了大字模式或语言：回到这个界面时重建
-        if (prefs.bigText() != createdWithBigText || !prefs.lang().equals(createdWithLang)) {
+        if (needsRecreate()) {
             recreating = true;
             recreate();
             return;
         }
         Ui.applyWallpaper(this, prefs.wallpaper());
     }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (resumed == this) resumed = null;
+    }
+
+    private boolean needsRecreate() {
+        return prefs.bigText() != createdWithBigText || !prefs.lang().equals(createdWithLang);
+    }
+
+    /** 局域网接口改了设置（主线程调用）。 */
+    static void onExternalChange() {
+        BaseActivity a = resumed;
+        if (a == null || a.isFinishing() || a.recreating) return;
+        if (a.needsRecreate()) {
+            a.recreating = true;
+            a.recreate();
+            return;
+        }
+        Ui.applyWallpaper(a, a.prefs.wallpaper());
+        a.reloadContent();
+    }
+
+    /** 设置在别处被改了，重新读取并显示。 */
+    protected void reloadContent() {}
 
     /**
      * 长按确定键、或者按菜单键：对当前焦点执行“长按”。

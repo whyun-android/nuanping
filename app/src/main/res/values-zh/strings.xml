@@ -113,6 +113,21 @@
     <string name="no_settings">本机没有对应的设置页面</string>
     <string name="no_other_home">没有找到其他桌面</string>
 
+    <!-- 局域网控制 -->
+    <string name="g_lan">局域网控制</string>
+    <string name="s_lan">允许局域网控制</string>
+    <string name="s_lan_address">地址</string>
+    <string name="lan_no_network">未连接网络</string>
+    <string name="lan_not_running">启动失败（端口 7676–7680 都被占用）</string>
+    <string name="s_lan_pair">配对新设备</string>
+    <string name="lan_pair_hint">在要配对的设备上输入这个配对码。\n地址：%1$s\n配对码 5 分钟内有效。</string>
+    <string name="lan_paired">已配对：%1$s</string>
+    <string name="s_lan_devices">已配对设备</string>
+    <string name="lan_no_devices">还没有配对的设备</string>
+    <string name="lan_last_used">%1$s · 最近使用 %2$s</string>
+    <string name="lan_remove_msg">移除“%1$s”？它需要重新配对才能再控制这台电视。</string>
+    <string name="lan_remove">移除</string>
+
     <string-array name="wallpapers">
         <item>暖夜</item>
         <item>深海</item>

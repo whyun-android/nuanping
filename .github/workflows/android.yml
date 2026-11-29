@@ -1,0 +1,94 @@
+name: Release
+
+# 推送到 main / feature/* 时只编译检查；推送 v 开头的 tag 时编译、签名并发布到 GitHub Release
+on:
+  push:
+    branches:
+      - main
+      - feature/*
+    tags:
+      - "v*"
+    paths-ignore:
+      - "website/**"
+      - "docs/**"
+      - "**.md"
+  # 手动重新发布已有 tag：重新编译、签名并替换 Release 里的 APK
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要重新发布的 tag，例如 v0.2.0"
+        required: true
+
+env:
+  BUILD_TOOLS_VERSION: "35.0.1"
+  # 推送 tag 时取 tag 名，手动触发时取输入的 tag
+  RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  IS_RELEASE: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    # 创建 Release 需要写权限
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+
+      # AGP 8.7 需要 JDK 17
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # 显式列出要装的包：默认列表里的 tools 已从 SDK 仓库下架，会导致安装失败
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-34 build-tools;${{ env.BUILD_TOOLS_VERSION }}"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # CI 里没有签名文件，build.gradle 会生成未签名的 app-release-unsigned.apk
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      # 签名 apk
+      # 必须用 --alignment-preserved：不让 apksigner 重写对齐填充，
+      # 这样 F-Droid 把本签名复制到它自己编出的未签名包上时能验证通过（可复现构建）
+      - name: Sign APK
+        if: env.IS_RELEASE == 'true'
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          KEY_ALIAS: ${{ secrets.ALIAS }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$SIGNING_KEY" | base64 -d > "$RUNNER_TEMP/release.jks"
+          "$ANDROID_SDK_ROOT/build-tools/$BUILD_TOOLS_VERSION/apksigner" sign \
+            --alignment-preserved \
+            --ks "$RUNNER_TEMP/release.jks" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEY_STORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out "nuanping_$RELEASE_TAG.apk" \
+            app/build/outputs/apk/release/app-release-unsigned.apk
+          rm -f "$RUNNER_TEMP/release.jks"
+          "$ANDROID_SDK_ROOT/build-tools/$BUILD_TOOLS_VERSION/apksigner" verify --print-certs "nuanping_$RELEASE_TAG.apk"
+
+      # 发布
+      - uses: ncipollo/release-action@v1
+        if: env.IS_RELEASE == 'true'
+        with:
+          tag: ${{ env.RELEASE_TAG }}
+          # 手动重新发布时更新已有 Release，并替换同名 APK
+          allowUpdates: true
+          replacesArtifacts: true
+          omitBodyDuringUpdate: true
+          omitNameDuringUpdate: true
+          artifacts: "*.apk"
+          token: ${{ github.token }}
+          generateReleaseNotes: true

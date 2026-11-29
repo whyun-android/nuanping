@@ -160,6 +160,8 @@ public class HomeActivity extends BaseActivity {
         if (recreating || safeMode) return;
         registerReceivers();
 
+        String name = prefs.homeName();
+        ((TextView) findViewById(R.id.home_name)).setText(name != null ? name : getString(R.string.app_name));
         refreshHero();
         buildFavorites(-1);
         updateClock();

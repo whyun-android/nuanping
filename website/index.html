@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NuanPing – a simple home screen for family TVs</title>
+  <meta name="description" content="NuanPing is a free, open-source home screen (launcher) for Android TVs and set-top boxes. Big text, few choices, remote-friendly, and it opens your chosen app at startup.">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-CN" href="zh/">
+  <link rel="icon" href="img/icon.png">
+  <meta property="og:title" content="NuanPing – a simple home screen for family TVs">
+  <meta property="og:description" content="Free, open-source TV launcher: big text, remote-friendly, opens your chosen app at startup.">
+  <meta property="og:image" content="img/featureGraphic.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="36" height="36">NuanPing</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/whyun-android/nuanping">GitHub</a>
+      <a href="zh/" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <h1>A warm, simple home screen for the family TV</h1>
+        <p class="lead">NuanPing (“warm screen” in Chinese) is a launcher for Android TVs and set-top boxes. Big text, few choices, and everything works with the remote. Turn on the TV and your favorite app opens by itself.</p>
+        <div class="buttons">
+          <a class="btn primary" href="https://github.com/whyun-android/nuanping/releases">Download APK</a>
+          <a class="btn ghost" href="https://github.com/whyun-android/nuanping">Source code</a>
+        </div>
+        <p class="note">Free and open source (GPL-3.0). Android 4.4 or newer. F-Droid listing coming soon.</p>
+      </div>
+      <img class="shot" src="img/en/1_home.png" alt="NuanPing home screen with a big Watch TV card, favorites, clock and weather" width="1920" height="1080">
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Features</h2>
+        <div class="features">
+          <div class="feature">
+            <h3>Opens your app at startup</h3>
+            <p>After boot, a short countdown and then the app you chose opens, such as your live TV app. Press any key to stay on the home screen. It runs once per boot, so a crashing app is never relaunched in a loop.</p>
+          </div>
+          <div class="feature">
+            <h3>One big “Watch TV” card</h3>
+            <p>The biggest card on the screen opens the startup app. Nobody has to hunt through icons.</p>
+          </div>
+          <div class="feature">
+            <h3>Favorites</h3>
+            <p>Up to 12 apps on the home screen, with TV banners when an app has one. Long-press OK to move or remove them.</p>
+          </div>
+          <div class="feature">
+            <h3>Made for the remote</h3>
+            <p>Everything works with the arrow keys and OK. Long-press OK, or press Menu, for more options.</p>
+          </div>
+          <div class="feature">
+            <h3>Easy to read</h3>
+            <p>Large text mode, a clock, date, network status and optional weather. Five warm built-in wallpapers.</p>
+          </div>
+          <div class="feature">
+            <h3>Light and private</h3>
+            <p>Under 100 KB, no third-party libraries, no ads, no tracking, no accounts. Runs fine on old boxes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="wrap">
+        <h2>Screenshots</h2>
+        <div class="gallery">
+          <figure>
+            <img src="img/en/1_home.png" alt="Home screen" width="1920" height="1080" loading="lazy">
+            <figcaption>Home screen</figcaption>
+          </figure>
+          <figure>
+            <img src="img/en/2_countdown.png" alt="Countdown before opening the startup app" width="1920" height="1080" loading="lazy">
+            <figcaption>Countdown at startup</figcaption>
+          </figure>
+          <figure>
+            <img src="img/en/3_apps.png" alt="All apps grid" width="1920" height="1080" loading="lazy">
+            <figcaption>All apps</figcaption>
+          </figure>
+          <figure>
+            <img src="img/en/4_settings.png" alt="Settings" width="1920" height="1080" loading="lazy">
+            <figcaption>Settings</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2>Install</h2>
+        <ol class="steps">
+          <li>Download the APK from <a href="https://github.com/whyun-android/nuanping/releases">GitHub Releases</a> and install it on the TV or box (with a USB stick, a file manager, or adb).</li>
+          <li>Press <b>Home</b> on the remote, choose <b>NuanPing</b>, then <b>Always</b>. With adb you can also run:
+            <pre><code>adb shell cmd package set-home-activity com.whyun.nuanping/.HomeActivity</code></pre>
+          </li>
+          <li>On the home screen, press OK on the big card and pick the app that should open at startup.</li>
+        </ol>
+        <p class="note">Some operator-customized boxes do not allow changing the home app, or switch back after a reboot. To go back to your old home screen, use Settings → “Change default home app”, or uninstall NuanPing.</p>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap"><div class="privacy">
+        <h2>Privacy</h2>
+        <ul>
+          <li>No ads, no tracking, no accounts, no analytics.</li>
+          <li>The network is used only for the optional weather, from <a href="https://open-meteo.com/">Open-Meteo</a>. A city search sends the city name; the weather request sends only the city's coordinates.</li>
+          <li>On old devices where HTTPS fails, weather requests fall back to plain HTTP. They contain only the data above.</li>
+        </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    NuanPing is free software under the <a href="https://github.com/whyun-android/nuanping/blob/main/LICENSE">GPL-3.0-or-later</a>.
+    · <a href="https://github.com/whyun-android/nuanping/issues">Report a problem</a>
+    · <a href="zh/" hreflang="zh-CN" lang="zh-CN">中文</a>
+  </footer>
+</body>
+</html>

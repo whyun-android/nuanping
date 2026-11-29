@@ -160,6 +160,16 @@ final class Prefs {
     String lang() { return sp.getString(K_LANG, ""); }
     void setLang(String v) { sp.edit().putString(K_LANG, v).apply(); }
 
+    /** 首页左上角显示的名称；null＝用默认名称（随界面语言：暖屏 / NuanPing）。 */
+    String homeName() {
+        String s = sp.getString("home_name", null);
+        return s == null || s.trim().isEmpty() ? null : s.trim();
+    }
+    void setHomeName(String v) {
+        if (v == null || v.trim().isEmpty()) sp.edit().remove("home_name").apply();
+        else sp.edit().putString("home_name", v.trim()).apply();
+    }
+
     // ---------- 天气 ----------
 
     boolean weatherOn() { return sp.getBoolean(K_WEATHER, true); }

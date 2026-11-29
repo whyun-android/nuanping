@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>暖屏 – 给家里电视用的简洁桌面</title>
+  <meta name="description" content="暖屏是免费开源的安卓电视、机顶盒桌面（启动器）：字大、选项少、遥控器就能操作，开机自动打开你选择的应用。">
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="zh-CN" href="./">
+  <link rel="icon" href="../img/icon.png">
+  <meta property="og:title" content="暖屏 – 给家里电视用的简洁桌面">
+  <meta property="og:description" content="免费开源的电视桌面：字大、遥控器友好，开机自动打开你选择的应用。">
+  <meta property="og:image" content="../img/featureGraphic_zh.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="../img/icon.png" alt="" width="36" height="36">暖屏</a>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#screenshots">截图</a>
+      <a href="#install">安装</a>
+      <a href="https://github.com/whyun-android/nuanping">GitHub</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <h1>给家里电视用的<br>温暖、简洁的桌面</h1>
+        <p class="lead">暖屏是安卓电视和机顶盒的桌面（启动器）。字大、选项少，所有操作都能用遥控器完成。打开电视，常看的应用就自己打开了。</p>
+        <div class="buttons">
+          <a class="btn primary" href="https://github.com/whyun-android/nuanping/releases">下载安装包</a>
+          <a class="btn ghost" href="https://github.com/whyun-android/nuanping">源代码</a>
+        </div>
+        <p class="note">免费开源（GPL-3.0），支持 Android 4.4 及以上。即将上架 F-Droid。</p>
+      </div>
+      <img class="shot" src="../img/zh/1_home.png" alt="暖屏首页：大的看电视卡片、常用应用、时间和天气" width="1920" height="1080">
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>功能</h2>
+        <div class="features">
+          <div class="feature">
+            <h3>开机自动打开应用</h3>
+            <p>开机后显示几秒倒计时，然后打开你选择的应用，比如常看的直播应用。倒计时期间按任意键可以留在桌面。每次开机只打开一次，应用崩溃时不会被反复拉起。</p>
+          </div>
+          <div class="feature">
+            <h3>一张大大的“看电视”卡片</h3>
+            <p>首页最大的卡片，按确定键就打开开机应用，不用在一堆图标里找。</p>
+          </div>
+          <div class="feature">
+            <h3>常用应用</h3>
+            <p>首页最多放 12 个应用，有电视横幅图时显示横幅图。长按确定键可以移动或移除。</p>
+          </div>
+          <div class="feature">
+            <h3>为遥控器设计</h3>
+            <p>方向键加确定键就能完成所有操作；长按确定键或按菜单键可以看到更多选项。</p>
+          </div>
+          <div class="feature">
+            <h3>看得清楚</h3>
+            <p>大字模式，显示时间、日期、网络状态，可选显示天气。内置 5 种暖色壁纸。</p>
+          </div>
+          <div class="feature">
+            <h3>轻巧、不收集信息</h3>
+            <p>安装包不到 100 KB，不用第三方库，没有广告和跟踪，不需要账号。老盒子也能流畅运行。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="wrap">
+        <h2>截图</h2>
+        <div class="gallery">
+          <figure>
+            <img src="../img/zh/1_home.png" alt="首页" width="1920" height="1080" loading="lazy">
+            <figcaption>首页</figcaption>
+          </figure>
+          <figure>
+            <img src="../img/zh/2_countdown.png" alt="开机倒计时" width="1920" height="1080" loading="lazy">
+            <figcaption>开机倒计时</figcaption>
+          </figure>
+          <figure>
+            <img src="../img/zh/3_apps.png" alt="全部应用" width="1920" height="1080" loading="lazy">
+            <figcaption>全部应用</figcaption>
+          </figure>
+          <figure>
+            <img src="../img/zh/4_settings.png" alt="设置" width="1920" height="1080" loading="lazy">
+            <figcaption>设置</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2>安装</h2>
+        <ol class="steps">
+          <li>从 <a href="https://github.com/whyun-android/nuanping/releases">GitHub Releases</a> 下载安装包，装到电视或盒子上（用 U 盘、文件管理器或 adb 都可以）。</li>
+          <li>按遥控器的 <b>Home</b> 键，选择“<b>暖屏</b>”，再选“<b>始终</b>”。能用 adb 的话，也可以执行：
+            <pre><code>adb shell cmd package set-home-activity com.whyun.nuanping/.HomeActivity</code></pre>
+          </li>
+          <li>回到首页，在大卡片上按确定键，选择开机要打开的应用。</li>
+        </ol>
+        <p class="note">部分运营商或厂商定制的盒子不允许更换默认桌面，或者重启后会换回原桌面。想换回原来的桌面，可以在暖屏的“设置 → 更改默认桌面”里改，或者直接卸载暖屏。</p>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap"><div class="privacy">
+        <h2>隐私</h2>
+        <ul>
+          <li>没有广告、没有跟踪、不需要账号、不做统计。</li>
+          <li>只有可选的天气功能会联网，数据来自 <a href="https://open-meteo.com/">Open-Meteo</a>：搜索城市时发送城市名，查询天气时只发送城市的经纬度。</li>
+          <li>部分老设备无法建立 HTTPS 连接，这时天气请求会改用 HTTP，请求内容仍然只有上面这些数据。</li>
+        </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    暖屏是自由软件，使用 <a href="https://github.com/whyun-android/nuanping/blob/main/LICENSE">GPL-3.0-or-later</a> 许可证。
+    · <a href="https://github.com/whyun-android/nuanping/issues">反馈问题</a>
+    · <a href="../" hreflang="en" lang="en">English</a>
+  </footer>
+</body>
+</html>

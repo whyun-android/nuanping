@@ -74,10 +74,18 @@
     <string name="hidden_done">Hidden: %1$s (restore it in Settings)</string>
 
     <!-- Settings -->
+    <string name="g_startup">Startup</string>
+    <string name="g_look">Appearance</string>
+    <string name="g_weather">Weather</string>
+    <string name="g_more">Apps &amp; system</string>
     <string name="s_target">Startup app</string>
     <string name="s_auto">Open startup app at boot</string>
     <string name="s_delay">Countdown</string>
     <string name="s_always">Open it every time Home is pressed</string>
+    <string name="s_home_name">Home screen name</string>
+    <string name="home_name_default">%1$s (default)</string>
+    <string name="home_name_hint">Leave empty to use %1$s</string>
+    <string name="home_name_reset">Default</string>
     <string name="s_wallpaper">Wallpaper</string>
     <string name="s_big_text">Large text</string>
     <string name="s_language">Language / 语言</string>

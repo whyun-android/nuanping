@@ -13,6 +13,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:paddingRight="16dp"
         android:textColor="#FFFFFFFF"
         android:textSize="21sp" />
 
@@ -22,7 +23,6 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="1"
-        android:maxWidth="320dp"
         android:textColor="#FFFFE0B2"
         android:textSize="19sp" />
 </LinearLayout>

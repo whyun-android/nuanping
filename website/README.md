@@ -13,4 +13,4 @@
 
 ## 发布
 
-`.github/workflows/pages.yml` 会在 `main` 分支的 `website/` 有变化时，把这个目录发布到 GitHub Pages。第一次使用前，需要在 GitHub 仓库的 Settings → Pages 里把 Source 设成 “GitHub Actions”。发布后的地址是 `https://whyun-android.github.io/nuanping/`。
+用 Cloudflare Pages 发布：连接本仓库，构建命令留空（不需要构建），输出目录填 `website`。

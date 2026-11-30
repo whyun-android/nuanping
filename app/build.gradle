@@ -23,8 +23,8 @@ android {
         // 兼容 Android 4.4 的老电视盒子
         minSdk 19
         targetSdk 34
-        versionCode 2
-        versionName "0.2.0"
+        versionCode 3
+        versionName "0.3.0"
     }
 
     signingConfigs {

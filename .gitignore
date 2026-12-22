@@ -7,3 +7,6 @@ keystore/
 # 内部文档（含个人设备和本机路径），不公开
 docs/internal/
 shots/
+
+# Posemark UBB exports
+*.ubb.txt

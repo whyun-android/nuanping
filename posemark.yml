@@ -1,0 +1,10 @@
+# posemark.yml：Posemark 的项目设置，对本仓库里的所有 Markdown 文档生效。
+# 文档自己的 front matter 优先于这里的设置。
+
+# --- 复制为 UBB（论坛 BBCode）
+# 论坛读不到本地文件。导出 UBB 时，仓库里的本地图片会换成 jsDelivr 的地址：
+#   https://cdn.jsdelivr.net/gh/<用户名>/<仓库名>@<分支>/<相对仓库根目录的路径>
+# 例如 docs/promotions/images/zh-hero.png →
+#   https://cdn.jsdelivr.net/gh/whyun-android/nuanping@main/docs/promotions/images/zh-hero.png
+# 图片要先提交并推送到 GitHub 的 main 分支，链接才能打开。
+ubb-image-base: https://cdn.jsdelivr.net/gh/whyun-android/nuanping@main

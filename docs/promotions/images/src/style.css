@@ -1,0 +1,48 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; }
+body {
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  color: #fff6ea;
+  background:
+    radial-gradient(1200px 900px at 85% 10%, rgba(255,140,0,.22), transparent 60%),
+    radial-gradient(900px 700px at 0% 100%, rgba(255,170,60,.12), transparent 60%),
+    linear-gradient(135deg, #2b1a12 0%, #4a2a1a 55%, #22140e 100%);
+  position: relative;
+}
+.hl { color: #ffb347; }
+.tv {
+  background: #0d0907; border-radius: 22px; padding: 14px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.06) inset;
+}
+.tv img { display: block; width: 100%; border-radius: 10px; }
+.brand { display: flex; align-items: center; gap: 18px; font-weight: 700; color: #ffd9a8; }
+.brand img { border-radius: 14px; }
+.chip {
+  display: inline-block; padding: 10px 26px; border-radius: 999px;
+  background: rgba(255,179,71,.14); border: 2px solid rgba(255,179,71,.45); color: #ffd9a8;
+}
+
+/* 小红书 3:4 */
+.xhs { --w: 1080px; --h: 1440px; padding: 90px 80px 0; }
+.xhs .num {
+  width: 92px; height: 92px; border-radius: 50%; background: #ff8c00; color: #fff;
+  font-size: 54px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+  margin-bottom: 40px;
+}
+.xhs h1 { font-size: 92px; line-height: 1.25; font-weight: 900; letter-spacing: 2px; }
+.xhs .sub { font-size: 40px; margin-top: 30px; color: #f0d6b8; }
+.xhs .tv { position: absolute; left: 60px; right: 60px; bottom: 210px; }
+.xhs .foot { position: absolute; left: 80px; right: 80px; bottom: 70px; display: flex; justify-content: space-between; align-items: center; font-size: 34px; }
+
+/* 16:9 横图 */
+.wide { --w: 1920px; --h: 1080px; }
+.wide .text { position: absolute; left: 120px; top: 60px; bottom: 0; width: 780px; display: flex; flex-direction: column; justify-content: center; }
+.wide h1 { font-size: 104px; line-height: 1.2; font-weight: 900; }
+.wide .sub { font-size: 46px; margin-top: 36px; color: #f0d6b8; line-height: 1.5; }
+.wide .chips { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 18px; font-size: 34px; }
+.wide .tv { position: absolute; right: 80px; top: 250px; width: 940px; transform: perspective(2000px) rotateY(-10deg); }
+.wide .brand { position: absolute; left: 120px; top: 80px; font-size: 44px; }
+.wide.en h1 { font-size: 88px; }
+.xhs.cover { padding-top: 130px; }
+.xhs.cover h1 { font-size: 132px; }
+.xhs.cover .sub { font-size: 46px; margin-top: 40px; }

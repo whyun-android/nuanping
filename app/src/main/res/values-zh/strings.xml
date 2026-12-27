@@ -95,6 +95,9 @@
     <string name="s_other_home">打开其他桌面</string>
     <string name="s_system">系统设置</string>
     <string name="s_about">关于</string>
+    <string name="about_title">关于 %1$s</string>
+    <string name="about_unknown">未知</string>
+    <string name="about_body">版本：%1$s\n构建时间：%2$s\n应用 ID：%3$s\n\n开发者：yunnysunny\n开源协议：GPL-3.0-or-later\n\n官网：\nhttps://nuanping.pages.dev/\nGitHub：\nhttps://github.com/whyun-android/nuanping</string>
     <string name="on">开</string>
     <string name="off">关</string>
     <string name="seconds">%1$d 秒</string>

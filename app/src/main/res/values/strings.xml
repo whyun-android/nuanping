@@ -96,6 +96,9 @@
     <string name="s_other_home">Open another home app</string>
     <string name="s_system">System settings</string>
     <string name="s_about">About</string>
+    <string name="about_title">About %1$s</string>
+    <string name="about_unknown">Unknown</string>
+    <string name="about_body">Version: %1$s\nBuilt: %2$s\nApp ID: %3$s\n\nDeveloper: yunnysunny\nLicense: GPL-3.0-or-later\n\nWebsite:\nhttps://nuanping.pages.dev/\nGitHub:\nhttps://github.com/whyun-android/nuanping</string>
     <string name="on">On</string>
     <string name="off">Off</string>
     <string name="seconds">%1$d s</string>

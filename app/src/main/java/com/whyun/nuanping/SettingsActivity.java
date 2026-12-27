@@ -182,7 +182,7 @@ public class SettingsActivity extends BaseActivity {
         items.add(new Item(getString(R.string.s_other_home), "", this::openOtherHome));
         items.add(new Item(getString(R.string.s_system), "",
                 () -> { if (!Launch.systemSettings(this)) toast(getString(R.string.no_settings)); }));
-        items.add(new Item(getString(R.string.s_about), version(), () -> {}));
+        items.add(new Item(getString(R.string.s_about), version(), this::showAbout));
         adapter.notifyDataSetChanged();
     }
 
@@ -193,6 +193,19 @@ public class SettingsActivity extends BaseActivity {
         } catch (PackageManager.NameNotFoundException e) {
             return "";
         }
+    }
+
+    private void showAbout() {
+        String ver = BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")";
+        String built = BuildConfig.BUILD_TIME_MILLIS > 0
+                ? new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Ui.locale(this))
+                        .format(new java.util.Date(BuildConfig.BUILD_TIME_MILLIS))
+                : getString(R.string.about_unknown);
+        Ui.dialog(this)
+                .setTitle(getString(R.string.about_title, getString(R.string.app_name)))
+                .setMessage(getString(R.string.about_body, ver, built, getPackageName()))
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 
     /** 修改首页左上角的名称；留空或点“恢复默认”就用默认名称（随界面语言变化）。 */

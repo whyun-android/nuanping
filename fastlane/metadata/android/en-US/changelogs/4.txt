@@ -1,0 +1,1 @@
+- Added a complete About dialog with version, build time, application ID, developer, license, website and GitHub links.
